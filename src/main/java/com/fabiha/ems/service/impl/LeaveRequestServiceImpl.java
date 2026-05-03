@@ -11,6 +11,7 @@ import com.fabiha.ems.exception.ResourceNotFoundException;
 import com.fabiha.ems.repository.LeaveRequestRepository;
 import com.fabiha.ems.repository.LeaveTypeRepository;
 import com.fabiha.ems.service.LeaveRequestService;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.time.LocalDate;
@@ -18,7 +19,7 @@ import java.util.Map;
 import java.util.HashMap;
 
 @Service
-public class LeaveRequestServiceImpl implements LeaveRequestService {
+public class LeaveRequestServiceImpl extends AbstractBaseServiceImpl<LeaveRequest, LeaveRequestDTO, Long> implements LeaveRequestService {
 
     private final LeaveRequestRepository repo;
     private final EmployeeRepository employeeRepo;
@@ -33,8 +34,17 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
     }
 
     @Override
-    public LeaveRequestDTO create(LeaveRequestDTO dto) {
+    protected JpaRepository<LeaveRequest, Long> getRepository() {
+        return repo;
+    }
 
+    @Override
+    protected LeaveRequestDTO toDTO(LeaveRequest entity) {
+        return LeaveRequestMapper.toDTO(entity);
+    }
+
+    @Override
+    protected LeaveRequest createEntity(LeaveRequestDTO dto) {
         Employee emp = employeeRepo.findById(dto.getEmployeeId())
                 .orElseThrow(() -> new ResourceNotFoundException("Employee not found"));
 
@@ -50,32 +60,12 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
         req.setStatus(LeaveStatus.PENDING);
         req.setAppliedDate(LocalDate.now());
 
-        return LeaveRequestMapper.toDTO(repo.save(req));
+        return req;
     }
 
     @Override
-    public LeaveRequestDTO getById(Long id) {
-        return LeaveRequestMapper.toDTO(repo.findById(id).orElseThrow());
-    }
-
-    @Override
-    public List<LeaveRequestDTO> getAll() {
-        return repo.findAll().stream().map(LeaveRequestMapper::toDTO).toList();
-    }
-
-    @Override
-    public LeaveRequestDTO update(Long id, LeaveRequestDTO dto) {
-
-        LeaveRequest req = repo.findById(id).orElseThrow();
-
+    protected void updateEntity(LeaveRequest req, LeaveRequestDTO dto) {
         req.setStatus(LeaveStatus.valueOf(dto.getStatus()));
-
-        return LeaveRequestMapper.toDTO(repo.save(req));
-    }
-
-    @Override
-    public void delete(Long id) {
-        repo.deleteById(id);
     }
 
     @Override

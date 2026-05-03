@@ -5,11 +5,11 @@ import com.fabiha.ems.mapper.AssetMapper;
 import com.fabiha.ems.model.Asset;
 import com.fabiha.ems.repository.AssetRepository;
 import com.fabiha.ems.service.AssetService;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
-import java.util.List;
 
 @Service
-public class AssetServiceImpl implements AssetService {
+public class AssetServiceImpl extends AbstractBaseServiceImpl<Asset, AssetDTO, Long> implements AssetService {
 
     private final AssetRepository assetRepository;
 
@@ -18,34 +18,24 @@ public class AssetServiceImpl implements AssetService {
     }
 
     @Override
-    public AssetDTO create(AssetDTO dto) {
-        Asset asset = AssetMapper.toEntity(dto);
-        return AssetMapper.toDTO(assetRepository.save(asset));
+    protected JpaRepository<Asset, Long> getRepository() {
+        return assetRepository;
     }
 
     @Override
-    public AssetDTO getById(Long id) {
-        return AssetMapper.toDTO(assetRepository.findById(id).orElseThrow());
+    protected AssetDTO toDTO(Asset entity) {
+        return AssetMapper.toDTO(entity);
     }
 
     @Override
-    public List<AssetDTO> getAll() {
-        return assetRepository.findAll().stream().map(AssetMapper::toDTO).toList();
+    protected Asset createEntity(AssetDTO dto) {
+        return AssetMapper.toEntity(dto);
     }
 
     @Override
-    public AssetDTO update(Long id, AssetDTO dto) {
-        Asset asset = assetRepository.findById(id).orElseThrow();
-        asset.setAssetName(dto.getAssetName());
-        asset.setSerialNumber(dto.getSerialNumber());
-        asset.setCategory(dto.getCategory());
-        asset.setStatus(dto.getStatus());
-        asset.setPurchaseDate(dto.getPurchaseDate());
-        return AssetMapper.toDTO(assetRepository.save(asset));
-    }
-
-    @Override
-    public void delete(Long id) {
-        assetRepository.deleteById(id);
+    protected void updateEntity(Asset entity, AssetDTO dto) {
+        entity.setAssetName(dto.getAssetName());
+        entity.setCategory(dto.getCategory());
+        entity.setStatus(dto.getStatus());
     }
 }

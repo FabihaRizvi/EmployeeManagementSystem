@@ -1,923 +1,111 @@
 {
   "info": {
-    "name": "EMS Endpoints Collection",
+    "name": "EMS Complete Endpoints Collection",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    {
-      "key": "departmentId",
-      "value": "34"
-    },
-    {
-      "key": "roleId",
-      "value": "4"
-    },
-    {
-      "key": "employeeId",
-      "value": "5"
-    },
-    {
-      "key": "leaveTypeId",
-      "value": "2"
-    },
-    {
-      "key": "leaveRequestId",
-      "value": "34"
-    },
-    {
-      "key": "assetId",
-      "value": "1"
-    },
-    {
-      "key": "assignmentId",
-      "value": "2"
-    },
-    {
-      "key": "managerId",
-      "value": "4"
-    }
+    { "key": "departmentId", "value": "1" },
+    { "key": "roleId", "value": "1" },
+    { "key": "employeeId", "value": "1" },
+    { "key": "leaveTypeId", "value": "1" },
+    { "key": "leaveRequestId", "value": "1" },
+    { "key": "assetId", "value": "1" },
+    { "key": "assignmentId", "value": "1" },
+    { "key": "managerId", "value": "1" },
+    { "key": "documentId", "value": "1" },
+    { "key": "baseUrl", "value": "http://localhost:8080/api" }
   ],
   "item": [
     {
-      "name": "POST http://localhost:8080/api/departments",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:8080/api/departments",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "departments"
-          ],
-          "query": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"name\": \"Engineering\",\n    \"description\": \"Software Development Department\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
+      "name": "Departments",
+      "item": [
+        { "name": "Create Department", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/departments", "host": ["{{baseUrl}}"], "path": ["departments"]}, "body": {"mode": "raw", "raw": "{\n  \"name\": \"Engineering\",\n  \"description\": \"Software Development Department\"\n}"} } },
+        { "name": "Get All Departments", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/departments", "host": ["{{baseUrl}}"], "path": ["departments"]} } },
+        { "name": "Get Department By ID", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/departments/{{departmentId}}", "host": ["{{baseUrl}}"], "path": ["departments", "{{departmentId}}"]} } },
+        { "name": "Update Department", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/departments/{{departmentId}}", "host": ["{{baseUrl}}"], "path": ["departments", "{{departmentId}}"]}, "body": {"mode": "raw", "raw": "{\n  \"name\": \"Engineering & Tech\",\n  \"description\": \"Software Development & IT\"\n}"} } },
+        { "name": "Delete Department", "request": { "method": "DELETE", "url": {"raw": "{{baseUrl}}/departments/{{departmentId}}", "host": ["{{baseUrl}}"], "path": ["departments", "{{departmentId}}"]} } }
+      ]
     },
     {
-      "name": "GET http://localhost:8080/api/departments",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/departments",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "departments"
-          ],
-          "query": []
-        }
-      }
+      "name": "Roles",
+      "item": [
+        { "name": "Create Role", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/roles", "host": ["{{baseUrl}}"], "path": ["roles"]}, "body": {"mode": "raw", "raw": "{\n  \"roleName\": \"Software Engineer\",\n  \"description\": \"Backend Development\",\n  \"departmentId\": {{departmentId}}\n}"} } },
+        { "name": "Get All Roles", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/roles", "host": ["{{baseUrl}}"], "path": ["roles"]} } },
+        { "name": "Get Role By ID", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/roles/{{roleId}}", "host": ["{{baseUrl}}"], "path": ["roles", "{{roleId}}"]} } },
+        { "name": "Update Role", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/roles/{{roleId}}", "host": ["{{baseUrl}}"], "path": ["roles", "{{roleId}}"]}, "body": {"mode": "raw", "raw": "{\n  \"roleName\": \"Senior Software Engineer\",\n  \"description\": \"Backend Architecture\",\n  \"departmentId\": {{departmentId}}\n}"} } },
+        { "name": "Delete Role", "request": { "method": "DELETE", "url": {"raw": "{{baseUrl}}/roles/{{roleId}}", "host": ["{{baseUrl}}"], "path": ["roles", "{{roleId}}"]} } }
+      ]
     },
     {
-      "name": "GET http://localhost:8080/api/departments/{{departmentId}}",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/departments/{{departmentId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "departments",
-            "{{departmentId}}"
-          ],
-          "query": []
-        }
-      }
+      "name": "Employees",
+      "item": [
+        { "name": "Create Employee", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/employees", "host": ["{{baseUrl}}"], "path": ["employees"]}, "body": {"mode": "raw", "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phone\": \"03001234567\",\n  \"cnic\": \"12345-1234567-1\",\n  \"dateOfBirth\": \"1995-01-01\",\n  \"gender\": \"Male\",\n  \"address\": \"123 Street Name, City\",\n  \"employmentType\": \"Full-time\",\n  \"joiningDate\": \"2024-01-01\",\n  \"status\": \"ACTIVE\",\n  \"departmentId\": {{departmentId}},\n  \"roleId\": {{roleId}}\n}"} } },
+        { "name": "Get All Employees", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/employees", "host": ["{{baseUrl}}"], "path": ["employees"]} } },
+        { "name": "Get Employee By ID", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/employees/{{employeeId}}", "host": ["{{baseUrl}}"], "path": ["employees", "{{employeeId}}"]} } },
+        { "name": "Update Employee", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/employees/{{employeeId}}", "host": ["{{baseUrl}}"], "path": ["employees", "{{employeeId}}"]}, "body": {"mode": "raw", "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe Updated\",\n  \"email\": \"john.update@example.com\",\n  \"phone\": \"03001234567\",\n  \"cnic\": \"12345-1234567-1\",\n  \"dateOfBirth\": \"1995-01-01\",\n  \"gender\": \"Male\",\n  \"address\": \"123 New Address, City\",\n  \"employmentType\": \"Full-time\",\n  \"joiningDate\": \"2024-01-01\",\n  \"status\": \"ACTIVE\",\n  \"departmentId\": {{departmentId}},\n  \"roleId\": {{roleId}}\n}"} } },
+        { "name": "Delete Employee", "request": { "method": "DELETE", "url": {"raw": "{{baseUrl}}/employees/{{employeeId}}", "host": ["{{baseUrl}}"], "path": ["employees", "{{employeeId}}"]} } }
+      ]
     },
     {
-      "name": "PUT http://localhost:8080/api/departments/{{departmentId}}",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:8080/api/departments/{{departmentId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "departments",
-            "{{departmentId}}"
-          ],
-          "query": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"name\": \"Engineering & Tech\",\n    \"description\": \"Software Development & IT\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
+      "name": "Attendance",
+      "item": [
+        { "name": "Check-In", "request": { "method": "POST", "url": {"raw": "{{baseUrl}}/attendance/check-in?employeeId={{employeeId}}", "host": ["{{baseUrl}}"], "path": ["attendance", "check-in"], "query": [{"key": "employeeId", "value": "{{employeeId}}"}]} } },
+        { "name": "Check-Out", "request": { "method": "PUT", "url": {"raw": "{{baseUrl}}/attendance/check-out?employeeId={{employeeId}}", "host": ["{{baseUrl}}"], "path": ["attendance", "check-out"], "query": [{"key": "employeeId", "value": "{{employeeId}}"}]} } },
+        { "name": "Get Attendance By Employee ID", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/attendance/{{employeeId}}", "host": ["{{baseUrl}}"], "path": ["attendance", "{{employeeId}}"]} } },
+        { "name": "Get All Attendance Records", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/attendance", "host": ["{{baseUrl}}"], "path": ["attendance"]} } }
+      ]
     },
     {
-      "name": "DELETE http://localhost:8080/api/departments/{{departmentId}}",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/departments/{{departmentId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "departments",
-            "{{departmentId}}"
-          ],
-          "query": []
-        }
-      }
+      "name": "Leave Types",
+      "item": [
+        { "name": "Create Leave Type", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/leave-types", "host": ["{{baseUrl}}"], "path": ["leave-types"]}, "body": {"mode": "raw", "raw": "{\n  \"name\": \"Casual Leave\",\n  \"maxDays\": 10,\n  \"description\": \"Short leaves for personal reasons\"\n}"} } },
+        { "name": "Get All Leave Types", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/leave-types", "host": ["{{baseUrl}}"], "path": ["leave-types"]} } },
+        { "name": "Get Leave Type By ID", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/leave-types/{{leaveTypeId}}", "host": ["{{baseUrl}}"], "path": ["leave-types", "{{leaveTypeId}}"]} } },
+        { "name": "Update Leave Type", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/leave-types/{{leaveTypeId}}", "host": ["{{baseUrl}}"], "path": ["leave-types", "{{leaveTypeId}}"]}, "body": {"mode": "raw", "raw": "{\n  \"name\": \"Annual Leave\",\n  \"maxDays\": 20,\n  \"description\": \"Yearly allowed leaves\"\n}"} } },
+        { "name": "Delete Leave Type", "request": { "method": "DELETE", "url": {"raw": "{{baseUrl}}/leave-types/{{leaveTypeId}}", "host": ["{{baseUrl}}"], "path": ["leave-types", "{{leaveTypeId}}"]} } }
+      ]
     },
     {
-      "name": "POST http://localhost:8080/api/roles",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:8080/api/roles",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "roles"
-          ],
-          "query": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"roleName\": \"Software Engineer\",\n    \"description\": \"Backend Development\",\n    \"departmentId\": {{departmentId}}\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
+      "name": "Leave Requests",
+      "item": [
+        { "name": "Create Leave Request", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/leave-requests", "host": ["{{baseUrl}}"], "path": ["leave-requests"]}, "body": {"mode": "raw", "raw": "{\n  \"employeeId\": {{employeeId}},\n  \"leaveTypeId\": {{leaveTypeId}},\n  \"startDate\": \"2026-05-01\",\n  \"endDate\": \"2026-05-03\",\n  \"reason\": \"Family gathering\"\n}"} } },
+        { "name": "Approve/Reject Leave Request", "request": { "method": "PATCH", "url": {"raw": "{{baseUrl}}/leave-requests/{{leaveRequestId}}/approve?managerId={{managerId}}&status=APPROVED", "host": ["{{baseUrl}}"], "path": ["leave-requests", "{{leaveRequestId}}", "approve"], "query": [{"key": "managerId", "value": "{{managerId}}"}, {"key": "status", "value": "APPROVED"}]} } },
+        { "name": "Get Leave Balance", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/leave-requests/balance/{{employeeId}}", "host": ["{{baseUrl}}"], "path": ["leave-requests", "balance", "{{employeeId}}"]} } },
+        { "name": "Get Leave Calendar", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/leave-requests/calendar?departmentId={{departmentId}}", "host": ["{{baseUrl}}"], "path": ["leave-requests", "calendar"], "query": [{"key": "departmentId", "value": "{{departmentId}}"}]} } },
+        { "name": "Get All Leave Requests", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/leave-requests", "host": ["{{baseUrl}}"], "path": ["leave-requests"]} } },
+        { "name": "Get Leave Request By ID", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/leave-requests/{{leaveRequestId}}", "host": ["{{baseUrl}}"], "path": ["leave-requests", "{{leaveRequestId}}"]} } },
+        { "name": "Update Leave Request", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/leave-requests/{{leaveRequestId}}", "host": ["{{baseUrl}}"], "path": ["leave-requests", "{{leaveRequestId}}"]}, "body": {"mode": "raw", "raw": "{\n  \"employeeId\": {{employeeId}},\n  \"leaveTypeId\": {{leaveTypeId}},\n  \"startDate\": \"2026-05-05\",\n  \"endDate\": \"2026-05-07\",\n  \"reason\": \"Updated reason\"\n}"} } },
+        { "name": "Delete Leave Request", "request": { "method": "DELETE", "url": {"raw": "{{baseUrl}}/leave-requests/{{leaveRequestId}}", "host": ["{{baseUrl}}"], "path": ["leave-requests", "{{leaveRequestId}}"]} } }
+      ]
     },
     {
-      "name": "GET http://localhost:8080/api/roles",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/roles",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "roles"
-          ],
-          "query": []
-        }
-      }
+      "name": "Assets",
+      "item": [
+        { "name": "Create Asset", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/assets", "host": ["{{baseUrl}}"], "path": ["assets"]}, "body": {"mode": "raw", "raw": "{\n  \"assetName\": \"MacBook Pro 16\",\n  \"serialNumber\": \"MBP16-2024-001\",\n  \"category\": \"Laptop\",\n  \"status\": \"AVAILABLE\",\n  \"purchaseDate\": \"2024-01-15\"\n}"} } },
+        { "name": "Get All Assets", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/assets", "host": ["{{baseUrl}}"], "path": ["assets"]} } },
+        { "name": "Get Asset By ID", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/assets/{{assetId}}", "host": ["{{baseUrl}}"], "path": ["assets", "{{assetId}}"]} } },
+        { "name": "Update Asset", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/assets/{{assetId}}", "host": ["{{baseUrl}}"], "path": ["assets", "{{assetId}}"]}, "body": {"mode": "raw", "raw": "{\n  \"assetName\": \"MacBook Pro M3\",\n  \"serialNumber\": \"MBP16-2024-001\",\n  \"category\": \"Laptop\",\n  \"status\": \"IN_USE\",\n  \"purchaseDate\": \"2024-01-15\"\n}"} } },
+        { "name": "Delete Asset", "request": { "method": "DELETE", "url": {"raw": "{{baseUrl}}/assets/{{assetId}}", "host": ["{{baseUrl}}"], "path": ["assets", "{{assetId}}"]} } }
+      ]
     },
     {
-      "name": "GET http://localhost:8080/api/roles/{{roleId}}",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/roles/{{roleId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "roles",
-            "{{roleId}}"
-          ],
-          "query": []
-        }
-      }
+      "name": "Asset Assignments",
+      "item": [
+        { "name": "Create Assignment", "request": { "method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/asset-assignments", "host": ["{{baseUrl}}"], "path": ["asset-assignments"]}, "body": {"mode": "raw", "raw": "{\n  \"employeeId\": {{employeeId}},\n  \"assetId\": {{assetId}}\n}"} } },
+        { "name": "Get All Assignments", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/asset-assignments", "host": ["{{baseUrl}}"], "path": ["asset-assignments"]} } },
+        { "name": "Get Assignment By ID", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/asset-assignments/{{assignmentId}}", "host": ["{{baseUrl}}"], "path": ["asset-assignments", "{{assignmentId}}"]} } },
+        { "name": "Return Asset Assignment (Update)", "request": { "method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "{{baseUrl}}/asset-assignments/{{assignmentId}}", "host": ["{{baseUrl}}"], "path": ["asset-assignments", "{{assignmentId}}"]}, "body": {"mode": "raw", "raw": "{\n  \"employeeId\": {{employeeId}},\n  \"assetId\": {{assetId}},\n  \"returnDate\": \"2026-05-01\"\n}"} } },
+        { "name": "Delete Assignment", "request": { "method": "DELETE", "url": {"raw": "{{baseUrl}}/asset-assignments/{{assignmentId}}", "host": ["{{baseUrl}}"], "path": ["asset-assignments", "{{assignmentId}}"]} } }
+      ]
     },
     {
-      "name": "PUT http://localhost:8080/api/roles/{{roleId}}",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:8080/api/roles/{{roleId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "roles",
-            "{{roleId}}"
-          ],
-          "query": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"roleName\": \"Senior Software Engineer\",\n    \"description\": \"Backend Development & Architecture\",\n    \"departmentId\": {{departmentId}}\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "DELETE http://localhost:8080/api/roles/{{roleId}}",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/roles/{{roleId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "roles",
-            "{{roleId}}"
-          ],
-          "query": []
-        }
-      }
-    },
-    {
-      "name": "POST http://localhost:8080/api/employees",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:8080/api/employees",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "employees"
-          ],
-          "query": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"phone\": \"03001234567\",\n    \"cnic\": \"12345-1234567-1\",\n    \"dateOfBirth\": \"1995-01-01\",\n    \"gender\": \"Male\",\n    \"address\": \"123 Street Name, City\",\n    \"employmentType\": \"Full-time\",\n    \"joiningDate\": \"2024-01-01\",\n    \"status\": \"ACTIVE\",\n    \"departmentId\": {{departmentId}},\n    \"roleId\": {{roleId}}\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "GET http://localhost:8080/api/employees",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/employees",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "employees"
-          ],
-          "query": []
-        }
-      }
-    },
-    {
-      "name": "GET http://localhost:8080/api/employees/{{employeeId}}",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/employees/{{employeeId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "employees",
-            "{{employeeId}}"
-          ],
-          "query": []
-        }
-      }
-    },
-    {
-      "name": "PUT http://localhost:8080/api/employees/{{employeeId}}",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:8080/api/employees/{{employeeId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "employees",
-            "{{employeeId}}"
-          ],
-          "query": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe Updated\",\n    \"email\": \"john.update@example.com\",\n    \"phone\": \"03001234567\",\n    \"cnic\": \"12345-1234567-1\",\n    \"dateOfBirth\": \"1995-01-01\",\n    \"gender\": \"Male\",\n    \"address\": \"123 New Address, City\",\n    \"employmentType\": \"Full-time\",\n    \"joiningDate\": \"2024-01-01\",\n    \"status\": \"ACTIVE\",\n    \"departmentId\": {{departmentId}},\n    \"roleId\": {{roleId}}\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "DELETE http://localhost:8080/api/employees/{{employeeId}}",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/employees/{{employeeId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "employees",
-            "{{employeeId}}"
-          ],
-          "query": []
-        }
-      }
-    },
-    {
-      "name": "POST http://localhost:8080/api/attendance/check-in?employeeId={{employeeId}}",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/attendance/check-in?employeeId={{employeeId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "attendance",
-            "check-in"
-          ],
-          "query": [
-            {
-              "key": "employeeId",
-              "value": "{{employeeId}}"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "PUT http://localhost:8080/api/attendance/check-out?employeeId={{employeeId}}",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/attendance/check-out?employeeId={{employeeId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "attendance",
-            "check-out"
-          ],
-          "query": [
-            {
-              "key": "employeeId",
-              "value": "{{employeeId}}"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "GET http://localhost:8080/api/attendance/{{employeeId}}",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/attendance/{{employeeId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "attendance",
-            "{{employeeId}}"
-          ],
-          "query": []
-        }
-      }
-    },
-    {
-      "name": "POST http://localhost:8080/api/leave-types",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:8080/api/leave-types",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "leave-types"
-          ],
-          "query": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"name\": \"Casual Leave\",\n    \"maxDays\": 10,\n    \"description\": \"Short leaves for personal reasons\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "GET http://localhost:8080/api/leave-types",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/leave-types",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "leave-types"
-          ],
-          "query": []
-        }
-      }
-    },
-    {
-      "name": "POST http://localhost:8080/api/leave-requests",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:8080/api/leave-requests",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "leave-requests"
-          ],
-          "query": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"employeeId\": {{employeeId}},\n    \"leaveTypeId\": {{leaveTypeId}},\n    \"startDate\": \"2026-05-01\",\n    \"endDate\": \"2026-05-03\",\n    \"reason\": \"Family gathering\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "PATCH http://localhost:8080/api/leave-requests/{{leaveRequestId}}/approve?managerId={{managerId}}&status=APPROVED",
-      "request": {
-        "method": "PATCH",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/leave-requests/{{leaveRequestId}}/approve?managerId={{managerId}}&status=APPROVED",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "leave-requests",
-            "{{leaveRequestId}}",
-            "approve"
-          ],
-          "query": [
-            {
-              "key": "managerId",
-              "value": "{{managerId}}"
-            },
-            {
-              "key": "status",
-              "value": "APPROVED"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "GET http://localhost:8080/api/leave-requests/balance/{{employeeId}}",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/leave-requests/balance/{{employeeId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "leave-requests",
-            "balance",
-            "{{employeeId}}"
-          ],
-          "query": []
-        }
-      }
-    },
-    {
-      "name": "GET http://localhost:8080/api/leave-requests/calendar?departmentId={{departmentId}}",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/leave-requests/calendar?departmentId={{departmentId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "leave-requests",
-            "calendar"
-          ],
-          "query": [
-            {
-              "key": "departmentId",
-              "value": "{{departmentId}}"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "GET http://localhost:8080/api/leave-requests",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/leave-requests",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "leave-requests"
-          ],
-          "query": []
-        }
-      }
-    },
-    {
-      "name": "DELETE http://localhost:8080/api/leave-requests/{{leaveRequestId}}",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/leave-requests/{{leaveRequestId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "leave-requests",
-            "{{leaveRequestId}}"
-          ],
-          "query": []
-        }
-      }
-    },
-    {
-      "name": "POST http://localhost:8080/api/assets",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:8080/api/assets",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "assets"
-          ],
-          "query": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"assetName\": \"MacBook Pro 16\",\n    \"serialNumber\": \"MBP16-2024-001\",\n    \"category\": \"Laptop\",\n    \"status\": \"AVAILABLE\",\n    \"purchaseDate\": \"2024-01-15\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "GET http://localhost:8080/api/assets",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/assets",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "assets"
-          ],
-          "query": []
-        }
-      }
-    },
-    {
-      "name": "POST http://localhost:8080/api/asset-assignments",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:8080/api/asset-assignments",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "asset-assignments"
-          ],
-          "query": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"employeeId\": {{employeeId}},\n    \"assetId\": {{assetId}}\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "GET http://localhost:8080/api/asset-assignments/employee/{{employeeId}}",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/asset-assignments/employee/{{employeeId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "asset-assignments",
-            "employee",
-            "{{employeeId}}"
-          ],
-          "query": []
-        }
-      }
-    },
-    {
-      "name": "PUT http://localhost:8080/api/asset-assignments/{{assignmentId}}",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:8080/api/asset-assignments/{{assignmentId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "asset-assignments",
-            "{{assignmentId}}"
-          ],
-          "query": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"returnDate\": \"2026-04-10\",\n    \"status\": \"RETURNED\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "POST http://localhost:8080/api/employee-documents",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/employee-documents",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "employee-documents"
-          ],
-          "query": []
-        },
-        "body": {
-          "mode": "formdata",
-          "formdata": [
-            {
-              "key": "employeeId",
-              "value": "{{employeeId}}",
-              "type": "text"
-            },
-            {
-              "key": "documentType",
-              "value": "CNIC",
-              "type": "text"
-            },
-            {
-              "key": "file",
-              "type": "file",
-              "src": []
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "GET http://localhost:8080/api/employee-documents/employee/{{employeeId}}",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/employee-documents/employee/{{employeeId}}",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "employee-documents",
-            "employee",
-            "{{employeeId}}"
-          ],
-          "query": []
-        }
-      }
+      "name": "Employee Documents",
+      "item": [
+        { "name": "Upload Document", "request": { "method": "POST", "url": {"raw": "{{baseUrl}}/employee-documents", "host": ["{{baseUrl}}"], "path": ["employee-documents"]}, "body": {"mode": "formdata", "formdata": [{"key": "employeeId", "value": "{{employeeId}}", "type": "text"}, {"key": "documentType", "value": "RESUME", "type": "text"}, {"key": "file", "type": "file", "src": []}]} } },
+        { "name": "Get All Documents", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/employee-documents", "host": ["{{baseUrl}}"], "path": ["employee-documents"]} } },
+        { "name": "Get Document By ID", "request": { "method": "GET", "url": {"raw": "{{baseUrl}}/employee-documents/{{documentId}}", "host": ["{{baseUrl}}"], "path": ["employee-documents", "{{documentId}}"]} } },
+        { "name": "Delete Document", "request": { "method": "DELETE", "url": {"raw": "{{baseUrl}}/employee-documents/{{documentId}}", "host": ["{{baseUrl}}"], "path": ["employee-documents", "{{documentId}}"]} } }
+      ]
     }
   ]
 }

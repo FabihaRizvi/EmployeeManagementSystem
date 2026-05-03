@@ -14,10 +14,8 @@ public class AssetMapper {
         AssetDTO dto = new AssetDTO();
         dto.setId(asset.getId());
         dto.setAssetName(asset.getAssetName());
-        dto.setSerialNumber(asset.getSerialNumber());
         dto.setCategory(asset.getCategory());
         dto.setStatus(asset.getStatus());
-        dto.setPurchaseDate(asset.getPurchaseDate());
         return dto;
     }
 
@@ -28,10 +26,8 @@ public class AssetMapper {
         Asset asset = new Asset();
         asset.setId(dto.getId());
         asset.setAssetName(dto.getAssetName());
-        asset.setSerialNumber(dto.getSerialNumber());
         asset.setCategory(dto.getCategory());
         asset.setStatus(dto.getStatus());
-        asset.setPurchaseDate(dto.getPurchaseDate());
         return asset;
     }
 }

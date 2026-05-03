@@ -31,4 +31,9 @@ public class AttendanceController {
     public ResponseEntity<List<AttendanceDTO>> getAttendanceHistory(@PathVariable Long employeeId) {
         return ResponseEntity.ok(attendanceService.getAttendanceHistory(employeeId));
     }
+
+    @GetMapping
+    public ResponseEntity<List<AttendanceDTO>> getAllAttendances() {
+        return ResponseEntity.ok(attendanceService.getAll());
+    }
 }

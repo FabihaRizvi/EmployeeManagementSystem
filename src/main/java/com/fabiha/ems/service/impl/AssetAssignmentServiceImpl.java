@@ -10,13 +10,14 @@ import com.fabiha.ems.repository.AssetAssignmentRepository;
 import com.fabiha.ems.repository.AssetRepository;
 import com.fabiha.ems.repository.EmployeeRepository;
 import com.fabiha.ems.service.AssetAssignmentService;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
 
 @Service
-public class AssetAssignmentServiceImpl implements AssetAssignmentService {
+public class AssetAssignmentServiceImpl extends AbstractBaseServiceImpl<AssetAssignment, AssetAssignmentDTO, Long> implements AssetAssignmentService {
 
     private final AssetAssignmentRepository assignmentRepository;
     private final EmployeeRepository employeeRepository;
@@ -31,7 +32,17 @@ public class AssetAssignmentServiceImpl implements AssetAssignmentService {
     }
 
     @Override
-    public AssetAssignmentDTO create(AssetAssignmentDTO dto) {
+    protected JpaRepository<AssetAssignment, Long> getRepository() {
+        return assignmentRepository;
+    }
+
+    @Override
+    protected AssetAssignmentDTO toDTO(AssetAssignment entity) {
+        return AssetAssignmentMapper.toDTO(entity);
+    }
+
+    @Override
+    protected AssetAssignment createEntity(AssetAssignmentDTO dto) {
         Employee employee = employeeRepository.findById(dto.getEmployeeId())
                 .orElseThrow(() -> new ResourceNotFoundException("Employee not found"));
         Asset asset = assetRepository.findById(dto.getAssetId())
@@ -47,22 +58,11 @@ public class AssetAssignmentServiceImpl implements AssetAssignmentService {
         asset.setStatus("IN_USE");
         assetRepository.save(asset);
 
-        return AssetAssignmentMapper.toDTO(assignmentRepository.save(assignment));
+        return assignment;
     }
 
     @Override
-    public AssetAssignmentDTO getById(Long id) {
-        return AssetAssignmentMapper.toDTO(assignmentRepository.findById(id).orElseThrow());
-    }
-
-    @Override
-    public List<AssetAssignmentDTO> getAll() {
-        return assignmentRepository.findAll().stream().map(AssetAssignmentMapper::toDTO).toList();
-    }
-
-    @Override
-    public AssetAssignmentDTO update(Long id, AssetAssignmentDTO dto) {
-        AssetAssignment assignment = assignmentRepository.findById(id).orElseThrow();
+    protected void updateEntity(AssetAssignment assignment, AssetAssignmentDTO dto) {
         assignment.setReturnDate(dto.getReturnDate());
         assignment.setStatus(dto.getStatus());
         
@@ -71,13 +71,6 @@ public class AssetAssignmentServiceImpl implements AssetAssignmentService {
             asset.setStatus("AVAILABLE");
             assetRepository.save(asset);
         }
-
-        return AssetAssignmentMapper.toDTO(assignmentRepository.save(assignment));
-    }
-
-    @Override
-    public void delete(Long id) {
-        assignmentRepository.deleteById(id);
     }
 
     @Override

@@ -8,12 +8,11 @@ import com.fabiha.ems.repository.DepartmentRepository;
 import com.fabiha.ems.repository.RoleRepository;
 import com.fabiha.ems.service.RoleService;
 import com.fabiha.ems.exception.ResourceNotFoundException;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
-public class RoleServiceImpl implements RoleService {
+public class RoleServiceImpl extends AbstractBaseServiceImpl<Role, RoleDTO, Long> implements RoleService {
 
     private final RoleRepository roleRepository;
     private final DepartmentRepository departmentRepository;
@@ -26,8 +25,17 @@ public class RoleServiceImpl implements RoleService {
     }
 
     @Override
-    public RoleDTO create(RoleDTO dto) {
+    protected JpaRepository<Role, Long> getRepository() {
+        return roleRepository;
+    }
 
+    @Override
+    protected RoleDTO toDTO(Role entity) {
+        return RoleMapper.toDTO(entity);
+    }
+
+    @Override
+    protected Role createEntity(RoleDTO dto) {
         if(roleRepository.existsByRoleName(dto.getRoleName())){
             throw new IllegalArgumentException("Role already exists");
         }
@@ -37,57 +45,15 @@ public class RoleServiceImpl implements RoleService {
                         new ResourceNotFoundException("Department not found"));
 
         Role role = new Role();
-
         role.setRoleName(dto.getRoleName());
         role.setDescription(dto.getDescription());
         role.setDepartment(department);
-
-        Role saved = roleRepository.save(role);
-
-        return RoleMapper.toDTO(saved);
+        return role;
     }
 
     @Override
-    public RoleDTO getById(Long id) {
-
-        Role role = roleRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Role not found"));
-
-        return RoleMapper.toDTO(role);
-    }
-
-    @Override
-    public List<RoleDTO> getAll() {
-
-        return roleRepository.findAll()
-                .stream()
-                .map(RoleMapper::toDTO)
-                .collect(Collectors.toList());
-    }
-
-    @Override
-    public RoleDTO update(Long id, RoleDTO dto) {
-
-        Role role = roleRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Role not found"));
-
-        role.setRoleName(dto.getRoleName());
-        role.setDescription(dto.getDescription());
-
-        Role updated = roleRepository.save(role);
-
-        return RoleMapper.toDTO(updated);
-    }
-
-    @Override
-    public void delete(Long id) {
-
-        Role role = roleRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Role not found"));
-
-        roleRepository.delete(role);
+    protected void updateEntity(Role entity, RoleDTO dto) {
+        entity.setRoleName(dto.getRoleName());
+        entity.setDescription(dto.getDescription());
     }
 }

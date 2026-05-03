@@ -8,12 +8,13 @@ import com.fabiha.ems.exception.ResourceNotFoundException;
 import com.fabiha.ems.repository.EmployeeDocumentRepository;
 import com.fabiha.ems.repository.EmployeeRepository;
 import com.fabiha.ems.service.EmployeeDocumentService;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.List;
 
 @Service
-public class EmployeeDocumentServiceImpl implements EmployeeDocumentService {
+public class EmployeeDocumentServiceImpl extends AbstractBaseServiceImpl<EmployeeDocument, EmployeeDocumentDTO, Long> implements EmployeeDocumentService {
 
     private final EmployeeDocumentRepository documentRepository;
     private final EmployeeRepository employeeRepository;
@@ -24,7 +25,17 @@ public class EmployeeDocumentServiceImpl implements EmployeeDocumentService {
     }
 
     @Override
-    public EmployeeDocumentDTO create(EmployeeDocumentDTO dto) {
+    protected JpaRepository<EmployeeDocument, Long> getRepository() {
+        return documentRepository;
+    }
+
+    @Override
+    protected EmployeeDocumentDTO toDTO(EmployeeDocument entity) {
+        return EmployeeDocumentMapper.toDTO(entity);
+    }
+
+    @Override
+    protected EmployeeDocument createEntity(EmployeeDocumentDTO dto) {
         Employee employee = employeeRepository.findById(dto.getEmployeeId())
                 .orElseThrow(() -> new ResourceNotFoundException("Employee not found"));
 
@@ -33,8 +44,16 @@ public class EmployeeDocumentServiceImpl implements EmployeeDocumentService {
         doc.setDocumentType(dto.getDocumentType());
         doc.setFilePath(dto.getFilePath());
         doc.setUploadDate(dto.getUploadDate() != null ? dto.getUploadDate() : LocalDate.now());
+        return doc;
+    }
 
-        return EmployeeDocumentMapper.toDTO(documentRepository.save(doc));
+    @Override
+    protected void updateEntity(EmployeeDocument doc, EmployeeDocumentDTO dto) {
+        doc.setDocumentType(dto.getDocumentType());
+        doc.setFilePath(dto.getFilePath());
+        if (dto.getUploadDate() != null) {
+            doc.setUploadDate(dto.getUploadDate());
+        }
     }
 
     @Override
@@ -64,33 +83,6 @@ public class EmployeeDocumentServiceImpl implements EmployeeDocumentService {
         } catch (java.io.IOException e) {
             throw new RuntimeException("Could not store the file. Error: " + e.getMessage());
         }
-    }
-
-    @Override
-    public EmployeeDocumentDTO getById(Long id) {
-        return EmployeeDocumentMapper.toDTO(documentRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Document not found")));
-    }
-
-    @Override
-    public List<EmployeeDocumentDTO> getAll() {
-        return documentRepository.findAll().stream().map(EmployeeDocumentMapper::toDTO).toList();
-    }
-
-    @Override
-    public EmployeeDocumentDTO update(Long id, EmployeeDocumentDTO dto) {
-        EmployeeDocument doc = documentRepository.findById(id).orElseThrow();
-        doc.setDocumentType(dto.getDocumentType());
-        doc.setFilePath(dto.getFilePath());
-        if (dto.getUploadDate() != null) {
-            doc.setUploadDate(dto.getUploadDate());
-        }
-        return EmployeeDocumentMapper.toDTO(documentRepository.save(doc));
-    }
-
-    @Override
-    public void delete(Long id) {
-        documentRepository.deleteById(id);
     }
 
     @Override

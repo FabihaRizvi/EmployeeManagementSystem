@@ -8,6 +8,7 @@ import com.fabiha.ems.exception.ResourceNotFoundException;
 import com.fabiha.ems.repository.AttendanceRepository;
 import com.fabiha.ems.repository.EmployeeRepository;
 import com.fabiha.ems.service.AttendanceService;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -15,7 +16,7 @@ import java.time.LocalTime;
 import java.util.List;
 
 @Service
-public class AttendanceServiceImpl implements AttendanceService {
+public class AttendanceServiceImpl extends AbstractBaseServiceImpl<Attendance, AttendanceDTO, Long> implements AttendanceService {
 
     private final AttendanceRepository attendanceRepository;
     private final EmployeeRepository employeeRepository;
@@ -23,6 +24,32 @@ public class AttendanceServiceImpl implements AttendanceService {
     public AttendanceServiceImpl(AttendanceRepository attendanceRepository, EmployeeRepository employeeRepository) {
         this.attendanceRepository = attendanceRepository;
         this.employeeRepository = employeeRepository;
+    }
+
+    @Override
+    protected JpaRepository<Attendance, Long> getRepository() {
+        return attendanceRepository;
+    }
+
+    @Override
+    protected AttendanceDTO toDTO(Attendance entity) {
+        return AttendanceMapper.toDTO(entity);
+    }
+
+    @Override
+    protected Attendance createEntity(AttendanceDTO dto) {
+        throw new UnsupportedOperationException("Use check in / check out methods to manage attendance");
+    }
+
+    @Override
+    public AttendanceDTO create(AttendanceDTO dto) {
+        throw new UnsupportedOperationException("Use check in / check out methods to manage attendance");
+    }
+
+    @Override
+    protected void updateEntity(Attendance a, AttendanceDTO dto) {
+        a.setStatus(dto.getStatus());
+        a.setRemarks(dto.getRemarks());
     }
 
     @Override
@@ -84,34 +111,5 @@ public class AttendanceServiceImpl implements AttendanceService {
     public List<AttendanceDTO> getAttendanceHistory(Long employeeId) {
         return attendanceRepository.findByEmployeeIdOrderByAttendanceDateDesc(employeeId)
                 .stream().map(AttendanceMapper::toDTO).toList();
-    }
-
-    @Override
-    public AttendanceDTO create(AttendanceDTO dto) {
-        throw new UnsupportedOperationException("Use check in / check out methods to manage attendance");
-    }
-
-    @Override
-    public AttendanceDTO getById(Long id) {
-        return AttendanceMapper.toDTO(attendanceRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Attendance not found")));
-    }
-
-    @Override
-    public List<AttendanceDTO> getAll() {
-        return attendanceRepository.findAll().stream().map(AttendanceMapper::toDTO).toList();
-    }
-
-    @Override
-    public AttendanceDTO update(Long id, AttendanceDTO dto) {
-        Attendance a = attendanceRepository.findById(id).orElseThrow();
-        a.setStatus(dto.getStatus());
-        a.setRemarks(dto.getRemarks());
-        return AttendanceMapper.toDTO(attendanceRepository.save(a));
-    }
-
-    @Override
-    public void delete(Long id) {
-        attendanceRepository.deleteById(id);
     }
 }

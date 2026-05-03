@@ -6,12 +6,11 @@ import com.fabiha.ems.mapper.EmployeeMapper;
 import com.fabiha.ems.repository.*;
 import com.fabiha.ems.service.EmployeeService;
 import com.fabiha.ems.exception.ResourceNotFoundException;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
-public class EmployeeServiceImpl implements EmployeeService {
+public class EmployeeServiceImpl extends AbstractBaseServiceImpl<Employee, EmployeeDTO, Long> implements EmployeeService {
 
     private final EmployeeRepository employeeRepository;
     private final DepartmentRepository departmentRepository;
@@ -27,8 +26,17 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public EmployeeDTO create(EmployeeDTO dto) {
+    protected JpaRepository<Employee, Long> getRepository() {
+        return employeeRepository;
+    }
 
+    @Override
+    protected EmployeeDTO toDTO(Employee entity) {
+        return EmployeeMapper.toDTO(entity);
+    }
+
+    @Override
+    protected Employee createEntity(EmployeeDTO dto) {
         if(employeeRepository.existsByEmail(dto.getEmail()))
             throw new IllegalArgumentException("Email already exists");
 
@@ -64,52 +72,15 @@ public class EmployeeServiceImpl implements EmployeeService {
             employee.setManager(manager);
         }
 
-        Employee saved = employeeRepository.save(employee);
-
-        return EmployeeMapper.toDTO(saved);
+        return employee;
     }
 
     @Override
-    public EmployeeDTO getById(Long id) {
-
-        Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Employee not found"));
-
-        return EmployeeMapper.toDTO(employee);
-    }
-
-    @Override
-    public List<EmployeeDTO> getAll() {
-
-        return employeeRepository.findAll()
-                .stream()
-                .map(EmployeeMapper::toDTO)
-                .collect(Collectors.toList());
-    }
-
-    @Override
-    public EmployeeDTO update(Long id, EmployeeDTO dto) {
-
-        Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Employee not found"));
-
-        employee.setFirstName(dto.getFirstName());
-        employee.setLastName(dto.getLastName());
-        employee.setPhone(dto.getPhone());
-        employee.setAddress(dto.getAddress());
-        employee.setStatus(dto.getStatus());
-
-        Employee updated = employeeRepository.save(employee);
-
-        return EmployeeMapper.toDTO(updated);
-    }
-
-    @Override
-    public void delete(Long id) {
-
-        Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Employee not found"));
-
-        employeeRepository.delete(employee);
+    protected void updateEntity(Employee entity, EmployeeDTO dto) {
+        entity.setFirstName(dto.getFirstName());
+        entity.setLastName(dto.getLastName());
+        entity.setPhone(dto.getPhone());
+        entity.setAddress(dto.getAddress());
+        entity.setStatus(dto.getStatus());
     }
 }
