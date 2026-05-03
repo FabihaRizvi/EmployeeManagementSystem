@@ -7,7 +7,7 @@ This project is an Employee Management System (EMS) backend application built us
 - **Language:** Java 17+
 - **Framework:** Spring Boot 3
 - **Database Access:** Spring Data JPA & Hibernate
-- **Database:** H2 Database (configured for file-based local storage)
+- **Database:** PostgreSQL (Persistent Relational Database)
 - **API Testing:** Postman 
 
 ---
@@ -56,5 +56,6 @@ Here is a summary of the features I developed for this project:
 ---
 
 ## How to Test the Project
+- Update the `application.properties` with your PostgreSQL credentials.
 - Run the main `EmsApplication.java` file in the IDE. The server will start on port `8080`.
 - I have generated a **Postman Collection file (`EMS_API_Collection.json`)** containing all the necessary variables and endpoints. You can import this file directly into Postman to test all the features with one click.
