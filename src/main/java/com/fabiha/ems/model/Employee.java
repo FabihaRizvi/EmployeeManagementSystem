@@ -25,7 +25,7 @@ public class  Employee {
     @Column(length = 20)
     private String phone;
 
-    @Column(nullable = false, unique = true, length = 15)
+    @Column(nullable = false, unique = true, length = 16)
     private String cnic;
 
     @Column(name = "date_of_birth")
@@ -57,6 +57,18 @@ public class  Employee {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "manager_id")
     private Employee manager;
+
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+    private java.util.List<Attendance> attendances;
+
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+    private java.util.List<LeaveRequest> leaveRequests;
+
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+    private java.util.List<EmployeeDocument> documents;
+
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+    private java.util.List<AssetAssignment> assetAssignments;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

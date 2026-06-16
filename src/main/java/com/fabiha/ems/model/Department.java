@@ -23,6 +23,9 @@ public class Department {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+    @Column(length = 20)
+    private String status = "ACTIVE";
+
     public Department() {}
 
     public Department(Long id, String name, String description) {
@@ -53,6 +56,7 @@ public class Department {
     public String getDescription() {
         return description;
     }
+    public String getStatus() { return status; }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
@@ -73,4 +77,5 @@ public class Department {
     public void setDescription(String description) {
         this.description = description;
     }
+    public void setStatus(String status) { this.status = status; }
 }

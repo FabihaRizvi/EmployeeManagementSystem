@@ -2,13 +2,15 @@ package com.fabiha.ems.controller;
 
 import com.fabiha.ems.dto.AssetDTO;
 import com.fabiha.ems.service.AssetService;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/assets")
+@PreAuthorize("hasAuthority('CAN_ASSIGN_ASSETS')")
 public class AssetController {
 
     private final AssetService assetService;

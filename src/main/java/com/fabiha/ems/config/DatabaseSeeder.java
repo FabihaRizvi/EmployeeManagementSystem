@@ -6,6 +6,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import java.time.LocalDate;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
 public class DatabaseSeeder {
@@ -16,10 +17,24 @@ public class DatabaseSeeder {
             RoleRepository roleRepository,
             EmployeeRepository employeeRepository,
             LeaveTypeRepository leaveTypeRepository,
-            AssetRepository assetRepository) {
+            AssetRepository assetRepository,
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder) {
 
         return args -> {
             System.out.println("Checking and Seeding database safely...");
+
+            if (userRepository.findByEmail("admin@ems.com").isEmpty()) {
+                User admin = new User();
+                admin.setEmail("admin@ems.com");
+                admin.setPassword(passwordEncoder.encode("admin123"));
+                admin.setRole("ADMIN");
+                admin.setPermissions(java.util.Set.of(
+                    "CAN_VIEW_EMPLOYEE", "CAN_CREATE_EMPLOYEE", "CAN_UPDATE_EMPLOYEE", "CAN_DELETE_EMPLOYEE", 
+                    "CAN_MANAGE_LEAVE", "CAN_VIEW_ATTENDANCE", "CAN_ASSIGN_ASSETS"
+                ));
+                userRepository.save(admin);
+            }
 
             Department itDept = departmentRepository.findAll().stream()
                     .filter(d -> d.getName().equals("IT Department"))

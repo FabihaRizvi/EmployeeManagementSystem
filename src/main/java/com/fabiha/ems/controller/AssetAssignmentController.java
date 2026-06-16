@@ -4,11 +4,13 @@ import com.fabiha.ems.dto.AssetAssignmentDTO;
 import com.fabiha.ems.service.AssetAssignmentService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 import jakarta.validation.Valid;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/asset-assignments")
+@PreAuthorize("hasAuthority('CAN_ASSIGN_ASSETS')")
 public class AssetAssignmentController {
 
     private final AssetAssignmentService service;

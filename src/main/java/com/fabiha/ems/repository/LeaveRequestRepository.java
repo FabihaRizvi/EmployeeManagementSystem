@@ -7,6 +7,5 @@ import java.util.List;
 
 public interface LeaveRequestRepository extends JpaRepository<LeaveRequest, Long> {
     List<LeaveRequest> findByEmployeeIdAndStatus(Long employeeId, LeaveStatus status);
-
     List<LeaveRequest> findByEmployeeDepartmentIdAndStatus(Long departmentId, LeaveStatus status);
 }

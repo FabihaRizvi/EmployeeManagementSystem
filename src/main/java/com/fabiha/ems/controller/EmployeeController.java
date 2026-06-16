@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 @RestController
 @RequestMapping("/api/employees")
@@ -17,6 +18,7 @@ public class EmployeeController {
         this.employeeService = employeeService;
     }
 
+    @PreAuthorize("hasAuthority('CAN_CREATE_EMPLOYEE')")
     @PostMapping
     public ResponseEntity<EmployeeDTO> createEmployee(
             @Valid @RequestBody EmployeeDTO dto){
@@ -25,6 +27,7 @@ public class EmployeeController {
                 employeeService.create(dto));
     }
 
+    @PreAuthorize("hasAnyAuthority('CAN_VIEW_EMPLOYEE', 'CAN_VIEW_PROFILE')")
     @GetMapping("/{id}")
     public ResponseEntity<EmployeeDTO> getEmployee(@PathVariable Long id){
 
@@ -32,6 +35,7 @@ public class EmployeeController {
                 employeeService.getById(id));
     }
 
+    @PreAuthorize("hasAuthority('CAN_VIEW_EMPLOYEE')")
     @GetMapping
     public ResponseEntity<List<EmployeeDTO>> getAllEmployees(){
 
@@ -39,6 +43,7 @@ public class EmployeeController {
                 employeeService.getAll());
     }
 
+    @PreAuthorize("hasAuthority('CAN_UPDATE_EMPLOYEE')")
     @PutMapping("/{id}")
     public ResponseEntity<EmployeeDTO> updateEmployee(
             @PathVariable Long id,
@@ -48,11 +53,10 @@ public class EmployeeController {
                 employeeService.update(id,dto));
     }
 
+    @PreAuthorize("hasAuthority('CAN_DELETE_EMPLOYEE')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteEmployee(@PathVariable Long id){
-
         employeeService.delete(id);
-
         return ResponseEntity.noContent().build();
     }
 }

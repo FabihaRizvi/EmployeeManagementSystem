@@ -1,13 +1,14 @@
 # Employee Management System (EMS) - Project Documentation
 
 ## Project Overview
-This project is an Employee Management System (EMS) backend application built using Spring Boot. The main goal of this project is to manage company staff, their departments, roles, daily attendance, leave requests, and company assets. It provides a complete set of REST APIs that can be connected to any frontend application in the future.
+A backend REST API application built with Spring Boot to manage company employees, departments, roles, attendance, leaves, and assets secured with JWT based authentication and role based authorization.
 
 ### Technology Stack Used:
 - **Language:** Java 17+
 - **Framework:** Spring Boot 3
 - **Database Access:** Spring Data JPA & Hibernate
 - **Database:** PostgreSQL (Persistent Relational Database)
+- **Token based Security:** JWT (OAuth2 Resource Server)
 - **API Testing:** Postman 
 
 ---
@@ -40,22 +41,114 @@ To prevent the application from crashing and showing messy HTML error pages when
 
 ---
 
-## Implemented Modules
-Here is a summary of the features I developed for this project:
+## Security Implementation
 
-1. **Departments & Roles:** Allows creating company departments and defining different job roles.
-2. **Employee Records:** A centralized module to add, update, and track employee details, including their assigned manager, department, and role.
-3. **Attendance Tracking:** APIs for daily check-in and check-out. It automatically tracks the exact time and marks the status (On time, Late, or Early Departure) based on standard 9-to-6 office hours.
-4. **Leave Management:** 
-   - Employees can submit leave requests.
-   - Managers can use a specific endpoint to approve or reject the request.
-   - It also tracks the available leave balance for employees to ensure they don't exceed their limit.
-5. **Asset Assignment:** Tracks company equipment (like laptops or phones). When an asset is assigned to an employee, its status automatically changes to "IN_USE", and when it is returned, it becomes "AVAILABLE" again.
-6. **Employee Documents:** Stores references (file paths/URLs) to important employee files like CNICs or employment contracts.
+### Authentication
+
+- Users register and log in via `/api/auth` endpoints
+- Passwords are hashed using **BCrypt** before storing in the database
+- On successful login, two tokens are issued:
+    - **Access Token** JWT, valid for 15 minutes, sent with every API request
+    - **Refresh Token** UUID stored in database, valid for 7 days, used to silently get a new access token
+
+### Authorization
+
+- **Permission based system** each user has a set of specific permissions stored in the database
+- Permissions are enforced using `@PreAuthorize` on every controller endpoint
+- JWT token carries permissions as claims extracted automatically on each request
+- Admin accounts can only be created by an existing Admin (not through public registration)
+
+
+### Refresh Token Flow
+
+```
+Login → Access Token (15 min) + Refresh Token (7 days)
+         ↓
+Access Token expires
+         ↓
+Send Refresh Token → New Access Token + New Refresh Token (Rotating)
+         ↓
+Logout → Refresh Token deleted from database
+```
+
+**Rotating Refresh Token** every time a refresh is done, the old token is deleted and a new one is issued. This means a stolen token becomes invalid after first use.
+
+## Implemented Modules
+### 1. Auth
+
+- Public registration (always EMPLOYEE role)
+- Admin only registration for ADMIN and MANAGER roles
+- Login with JWT token response
+- Token refresh with rotation
+- Logout
+
+### 2. Employees
+
+- Full CRUD operations
+- **Soft Delete** employees are marked as `DELETED` instead of being removed from database
+- Duplicate email and CNIC validation
+- Manager assignment support
+
+### 3. Departments & Roles
+
+- Full CRUD with **Soft Delete** marked as `INACTIVE`
+- Cannot delete a department or role that has active employees assigned
+- Only ACTIVE departments and roles are returned in listings
+
+### 4. Attendance
+
+- Daily check-in and check-out
+- Automatic status calculation:
+    - After 9:00 AM → `LATE`
+    - Before 6:00 PM checkout → `EARLY_DEPARTURE`
+    - Otherwise → `PRESENT`
+- **Employees can only manage their own attendance** enforced in service layer using JWT identity
+- Admins and Managers can view all attendance records
+
+### 5. Leave Management
+
+- Employees and Managers can submit leave requests
+- **Only Managers can approve or reject** enforced at both controller and service level
+- Leave balance tracking per employee per leave type
+
+### 6. Assets & Assignments
+
+- Asset tracking with status (`AVAILABLE`, `IN_USE`)
+- When assigned to employee → status automatically becomes `IN_USE`
+- When returned → status automatically becomes `AVAILABLE`
+
+### 7. Employee Documents
+
+- File upload support for employee documents (CNIC, contracts, etc.)
+- Files stored on server with path saved in database
 
 ---
 
-## How to Test the Project
-- Update the `application.properties` with your PostgreSQL credentials.
-- Run the main `EmsApplication.java` file in the IDE. The server will start on port `8080`.
-- I have generated a **Postman Collection file (`EMS_API_Collection.json`)** containing all the necessary variables and endpoints. You can import this file directly into Postman to test all the features with one click.
+## How to Run
+
+**1. Clone the project and open in IntelliJ IDEA**
+
+**2. Configure `src/main/resources/application-dev.properties`:**
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/ems_db
+spring.datasource.username=your_username
+spring.datasource.password=your_password
+jwt.secret=your_strong_secret_here
+jwt.expiration-minutes=15
+jwt.expiration-days=7
+```
+
+**3. Create PostgreSQL database:**
+
+```sql
+CREATE DATABASE ems_db;
+```
+
+**4. Run `EmsApplication.java`**
+The server starts on port `8080`. Database tables are created automatically. Initial seed data (admin user, sample departments, roles, employees, leave types, assets) is inserted automatically on first run.
+
+**5. Import Postman Collection:**
+Import `EMS_API_Collection.json` into Postman. Set the `baseUrl` variable to `http://localhost:8080/api`. Hit **Login** first access and refresh tokens are saved automatically by the collection script.
+
+---

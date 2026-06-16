@@ -21,6 +21,9 @@ public class Role {
     @JoinColumn(name = "department_id")
     private Department department;
 
+    @Column(length = 20)
+    private String status = "ACTIVE";
+
     public Role() {}
 
     public Long getId() {
@@ -38,6 +41,7 @@ public class Role {
     public Department getDepartment() {
         return department;
     }
+    public String getStatus() { return status; }
 
     public void setId(Long id) {
         this.id = id;
@@ -54,4 +58,5 @@ public class Role {
     public void setDepartment(Department department) {
         this.department = department;
     }
+    public void setStatus(String status) { this.status = status; }
 }

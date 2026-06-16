@@ -81,17 +81,9 @@ public class LeaveRequestDTO {
         this.status = status;
     }
 
-//    public Long getApprovedById() {
-//        return approvedById;
-//    }
-
     public void setApprovedById(Long approvedById) {
         this.approvedById = approvedById;
     }
-
-//    public LocalDate getAppliedDate() {
-//        return appliedDate;
-//    }
 
     public void setAppliedDate(LocalDate appliedDate) {
         this.appliedDate = appliedDate;
